@@ -133,6 +133,12 @@ a:hover {
   text-decoration: underline;
 }
 
+.site-nav a[aria-current='page'] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
 .theme-toggle {
   border: 1px solid var(--border);
   background: var(--bg-soft);
