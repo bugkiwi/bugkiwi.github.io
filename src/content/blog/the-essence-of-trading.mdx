@@ -20,6 +20,16 @@ import TrackCard from '../../components/TrackCard.astro';
 
 然而凌晨2点，我睡不着，我呆呆的望着电脑屏幕。我脑子时不时有些空，毕竟那么晚了，转速很慢。
 
+<figure>
+  <img
+    src="/images/the-essence-of-trading/night-trader.webp"
+    alt="凌晨两点，交易者独自坐在书桌前，周围漂浮着手绘的价格线和市场信号"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>人在信号里寻找确定性，直到凌晨。</figcaption>
+</figure>
+
 我很忙，总尝试捕捉交易信号。
 
 我极少做日内，但也不是价值投资中的一员。有时候我想我可能是中短期趋势投资者，有时候做左侧交易，有时候做右侧交易，主要看当日是阴天还是晴天。有时候又觉得自己是短期赌狗，最多的时候，持仓40个标的，一个月交易了300多次。但我硬扛MVLL暴跌的时候，我告诉自己是价值投资。有时候我做方向交易，有时候又想从波动率上赚点钱。
@@ -40,7 +50,27 @@ import TrackCard from '../../components/TrackCard.astro';
 
 一切归概率。当一些前置条件下，且这个前置条件被触发持续一段时间，所有人都可以成神。
 
+<figure>
+  <img
+    src="/images/the-essence-of-trading/conditioned-probability.webp"
+    alt="手绘图对比只观察信号与同时观察流动性、仓位和时机时的收益分布宽度"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>信号本身只给出宽分布；隐藏的市场状态，决定分布能否收窄。</figcaption>
+</figure>
+
 什么驱动了价格？上面提到这些信号（信息），参与的这些人（认知&行为），无数的自动化执行的程序，基本面，混合在一起，指引单只股票的走向。
+
+<figure>
+  <img
+    src="/images/the-essence-of-trading/factor-interaction.webp"
+    alt="手绘结构图展示慢状态、突发冲击、内生反馈和模型残差共同作用于收益率"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>价格不是一条单线因果，而是不同速度、不同方向的力量叠加。</figcaption>
+</figure>
 
 为了统一不同价格区间和时间尺度，我们先把下一周期的价格变化写成对数收益率：
 
@@ -371,6 +401,16 @@ $$
 反过来，负 Gamma 环境可能产生：
 $\text{Trend Amplification}$ 放大价格运动。
 
+<figure>
+  <img
+    src="/images/the-essence-of-trading/gamma-feedback.webp"
+    alt="左右对照图展示正 Gamma 的负反馈与负 Gamma 的正反馈对冲路径"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>同样是价格变化，正 Gamma 把偏离拉回，负 Gamma 却可能把偏离继续推远。</figcaption>
+</figure>
+
 
 ---
 
@@ -411,6 +451,16 @@ $$
 | 天～月  | 信息 Surprise / 宏观 / Earnings                   |
 | 月～年  | 行业 / 公司基本面 / 估值                            |
 | 多年   | 盈利增长 / ROIC / 资本配置 / 估值回归                 |
+
+<figure>
+  <img
+    src="/images/the-essence-of-trading/horizon-explanatory-power.webp"
+    alt="手绘坐标图展示基本面、信息冲击、期权微观结构和残差的解释力随持有时间迁移"
+    loading="lazy"
+    decoding="async"
+  />
+  <figcaption>时间拉长不是风险消失，而是主导收益的解释变量发生了迁移。</figcaption>
+</figure>
 
 
 以价值投资理念为例，后面两个参数 $O_t$ 和 $\epsilon_t$ 在长期投资决策中通常可以大幅降权，许多短期信息冲击 $I_t$ 也可以作为噪音处理。相比短期订单流和市场情绪，企业竞争力、盈利能力和资本配置通常变化得慢得多。对于长期投资者而言，如果企业竞争优势和盈利能力能够持续兑现，而买入估值（$V_t$）又不过度透支未来，那么随着持有周期拉长，企业盈利增长、资本回报与估值变化会逐渐成为收益的主要来源。
