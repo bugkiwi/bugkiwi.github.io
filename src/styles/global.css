@@ -1,3 +1,5 @@
+@import 'katex/dist/katex.min.css';
+
 /* ===========================================================
    gkiwi — cactus-inspired theme with a Wild West twist
    结构参考 chrismwilliams/astro-theme-cactus（等宽 + 居中窄栏 + 明暗切换）
