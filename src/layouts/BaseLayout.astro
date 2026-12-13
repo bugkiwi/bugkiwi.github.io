@@ -13,7 +13,8 @@ const { title, description } = Astro.props;
 const siteTitle = 'gkiwi';
 const fullTitle = title ? `${title} · ${siteTitle}` : siteTitle;
 const siteUrl = Astro.site ?? 'https://bugkiwi.github.io';
-const avatarUrl = new URL('/images/avatar.png', siteUrl).href;
+const logoUrl = '/images/logo.png?v=b90975d4';
+const avatarUrl = new URL('/images/avatar.png?v=b90975d4', siteUrl).href;
 const pathname = Astro.url.pathname;
 ---
 
@@ -24,9 +25,9 @@ const pathname = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="gkiwi" />
     {description && <meta name="description" content={description} />}
-    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png" />
-    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.png?v=b90975d4" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16.png?v=b90975d4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png?v=b90975d4" />
     <meta property="og:image" content={avatarUrl} />
     <meta name="twitter:image" content={avatarUrl} />
     <title>{fullTitle}</title>
@@ -54,7 +55,7 @@ const pathname = Astro.url.pathname;
   <body>
     <header class="site-header">
       <a href="/" class="brand" aria-label="gkiwi 首页">
-        <img src="/images/logo.png" alt="" width="38" height="38" aria-hidden="true" />
+        <img src={logoUrl} alt="" width="38" height="38" aria-hidden="true" />
         <span class="site-title">gkiwi</span>
       </a>
 
@@ -84,7 +85,7 @@ const pathname = Astro.url.pathname;
     <footer class="site-footer">
       <img
         class="site-avatar"
-        src="/images/avatar.png"
+        src={logoUrl}
         alt="gkiwi"
         width="32"
         height="32"

@@ -2,245 +2,163 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/work.css';
 
-type ProjectLink = {
-  label: string;
-  href: string;
-  kind: 'site' | 'github' | 'story';
-};
-
-type Project = {
-  name: string;
-  kicker: string;
-  category: '产品' | '基础库' | 'Skill';
-  status: string;
-  summary: string;
-  detail: string;
-  tone: string;
-  icon: string;
-  cover?: { src: string; alt: string; fit?: 'cover' | 'contain' };
-  links: ProjectLink[];
-};
-
-const projects: Project[] = [
+const featured = [
   {
-    name: 'PageSmith',
-    kicker: 'Document translation',
-    category: '产品',
-    status: 'Live product',
-    summary: '让书、论文与漫画跨过语言的边界。',
-    detail: '面向 PDF、EPUB、扫描件与漫画的翻译服务，尽可能保住原有排版，让阅读不必在格式与语言之间二选一。',
-    tone: 'pagesmith',
-    icon: 'M5.5 4.5A2.5 2.5 0 0 1 8 2h10v17H8a2.5 2.5 0 0 0-2.5 2.5zm0 0v17M18 2h1a2 2 0 0 1 2 2v15.5A2.5 2.5 0 0 0 18.5 22H8a2.5 2.5 0 0 0-2.5 2.5',
-    cover: { src: 'https://page-smith.com/og-image.png', alt: 'PageSmith 产品封面' },
-    links: [
-      { label: '打开产品', href: 'https://page-smith.com', kind: 'site' },
-      { label: '阅读幕后手记', href: '/posts/page-smith/', kind: 'story' },
-    ],
+    name: 'Dearune',
+    href: 'https://dearune.com/',
+    art: 'dearune',
+    description: '把你们的故事写成一首歌，唱给在意的人听。送出前，可以先看歌词、试听片段。',
   },
   {
-    name: '鸭宝',
-    kicker: 'Daily English practice',
-    category: '产品',
-    status: 'Live product',
-    summary: '把英语听力与口语，练成每日的一小步。',
-    detail: '围绕数字、日期、价格、拼写与同义表达设计的日常训练；用错题复盘安排下一组重点，也可以直接开始一段口语对话。',
-    tone: 'yabao',
-    icon: 'M4 15a8 8 0 1 1 16 0M12 7v8m-3-3 3 3 3-3M5 20c1.6-1.9 4-3 7-3s5.4 1.1 7 3M7 4 5 2m12 2 2-2',
-    cover: { src: 'https://yabao.me/logo_512.png', alt: '鸭宝标志', fit: 'contain' },
-    links: [{ label: '开始练习', href: 'https://yabao.me', kind: 'site' }],
+    name: 'Wax Seal Studio',
+    href: 'https://waxseal.dev/',
+    art: 'wax-seal',
+    description: '在浏览器里设计一枚 3D 火漆印章。调配蜡色、刻上花纹，导出透明 PNG 或 GLB 模型。',
   },
   {
-    name: 'FundMaster',
-    kicker: 'Fund research desk',
-    category: '产品',
-    status: 'Live product',
-    summary: '把基金市场的噪音，整理成可用的线索。',
-    detail: '一个基金研究工作台：从市场概览、每日推荐到基金经理实验室与高级筛选，把分散数据聚拢到一张工作台上。',
-    tone: 'fundmaster',
-    icon: 'M4 19V5m0 14h16M8 16v-5m4 5V7m4 9v-3m4 3V4M3 5h2M3 19h2',
-    cover: { src: '/images/how-i-choose-funds/overview.png', alt: 'FundMaster 市场概览界面' },
-    links: [{ label: '走进工作台', href: 'https://fund.gkiwi.dev', kind: 'site' }],
-  },
-  {
-    name: '随声问',
-    kicker: 'Ask along',
-    category: '产品',
-    status: 'Live product',
-    summary: '听到哪，问题就跟到哪。',
-    detail: '在播客、课程和视频播放时随时开口提问。随声问理解刚刚听到的内容，并用自然语音及时回答。',
-    tone: 'askalong',
-    icon: 'M6 9a6 6 0 0 1 12 0v3a6 6 0 0 1-12 0zm6-6v3m-3 12h6m-3 0v3M4 9H2m20 0h-2',
-    links: [{ label: '打开产品', href: 'https://otter-askalong.vercel.app/', kind: 'site' }],
-  },
-  {
-    name: 'OtterVoice',
-    kicker: 'TypeScript SDK',
-    category: '基础库',
-    status: 'Open source',
-    summary: '给实时语音对话留下一条清晰的河道。',
-    detail: '面向 Web 与 React Native 的全双工实时语音 SDK。核心、平台运行时与 Provider 分层，处理转写、打断、流式音频与会话生命周期。',
-    tone: 'ottervoice',
-    icon: 'M6 8.5A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6 4.5V13a6 6 0 0 1-12 0V8.5ZM12 4v12m-3-4h6M4 20h16',
-    cover: { src: 'https://ottervoice.vercel.app/assets/ottervoice-icon-512.png', alt: 'OtterVoice 水獭标志', fit: 'contain' },
-    links: [
-      { label: 'GitHub 仓库', href: 'https://github.com/bugkiwi/OtterVoice', kind: 'github' },
-      { label: '阅读架构复盘', href: '/posts/ottervoice-full-duplex-engineering-retrospective/', kind: 'story' },
-    ],
-  },
-  {
-    name: 'web-launch-gate',
-    kicker: 'Codex skill',
-    category: 'Skill',
-    status: 'Open source',
-    summary: '给网页上线前，多设一道可靠的关卡。',
-    detail: '一个用于发布前检查的 Codex Skill：把关键质量门槛收进可复用的流程，帮助网页在真正上线前发现问题。',
-    tone: 'launchgate',
-    icon: 'M12 3 4 6v5c0 5.2 3.4 8.5 8 10 4.6-1.5 8-4.8 8-10V6zm-3 9 2 2 4-4',
-    links: [{ label: 'GitHub 仓库', href: 'https://github.com/bugkiwi/web-launch-gate', kind: 'github' }],
+    name: 'GrowCraft',
+    href: 'https://growcraft.gkiwi.dev/',
+    art: 'growcraft',
+    description: '用真实搜索数据找出值得优化的页面，逐条审阅 SEO 建议，再比较改动前后的表现。',
   },
 ];
 
-const groups = [
-  { name: '产品', id: 'products', english: 'Products', note: '正在营业的工具', number: '01' },
-  { name: '基础库', id: 'libraries', english: 'Foundation', note: '藏在水面下的能力', number: '02' },
-  { name: 'Skill', id: 'skills', english: 'Skills', note: '可以复用的工作方式', number: '03' },
-] as const;
+type Project = {
+  name: string;
+  href: string;
+  description: string;
+  icon: string;
+  id?: string;
+  story?: { label: string; href: string };
+  unavailable?: boolean;
+};
 
-const linkIcon = (kind: ProjectLink['kind']) =>
-  kind === 'github' ? '⌘' : kind === 'story' ? '✎' : '↗';
+const products: Project[] = [
+  {
+    name: 'PageSmith',
+    href: 'https://page-smith.com',
+    description: '翻译 PDF、EPUB、扫描件和漫画，尽量保留原书的版式。',
+    icon: 'M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14M5 9h4m-4 4h3m7-4h4m-4 4h3',
+    story: { label: '幕后手记', href: '/posts/page-smith/' },
+  },
+  {
+    name: '鸭宝',
+    href: 'https://yabao.me',
+    description: '用数字、日期、价格等日常场景练英语听说，按错题安排复习。',
+    icon: 'M3 14v-2a9 9 0 0 1 18 0v2m-18-1h4v8H6a3 3 0 0 1-3-3zm18 0h-4v8h1a3 3 0 0 0 3-3z',
+    unavailable: true,
+  },
+  {
+    name: 'FundMaster',
+    href: 'https://fund.gkiwi.dev',
+    description: '查看基金市场和每日推荐，按业绩指标筛选基金、研究基金经理。',
+    icon: 'M3 3v18h18M7 17v-3m5 3v-6m5 6V9M6 10l5-4 3 1 6-5',
+    story: { label: '选基思路', href: '/posts/how-i-choose-funds/' },
+  },
+  {
+    name: '随声问',
+    href: 'https://otter-askalong.vercel.app/',
+    description: '听播客、看课程时随时开口提问，根据刚才播放的内容获得语音回答。',
+    icon: 'M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-.8L3 21l1.5-5.5A9 8 0 1 1 21 11ZM8 10v2m4-5v8m4-5v2',
+    unavailable: true,
+  },
+];
+
+const openSource: Project[] = [
+  {
+    id: 'libraries',
+    name: 'OtterVoice',
+    href: 'https://github.com/bugkiwi/OtterVoice',
+    description: '面向 Web 和 React Native 的全双工语音 SDK，支持实时转写和打断。',
+    icon: 'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
+    story: { label: '架构复盘', href: '/posts/ottervoice-full-duplex-engineering-retrospective/' },
+  },
+  {
+    id: 'skills',
+    name: 'web-launch-gate',
+    href: 'https://github.com/bugkiwi/web-launch-gate',
+    description: '把网站上线前的质量检查整理成一个可重复使用的 Codex Skill。',
+    icon: 'M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5zM8 12l3 3 5-6',
+  },
+];
+
+const sections = [
+  { title: '更多产品', id: 'more-products', entries: products },
+  { title: '开源项目', id: 'open-source', entries: openSource },
+];
 ---
 
-<BaseLayout title="作品" description="gkiwi 的产品、基础库与 Skill。">
-  <div class="portfolio-page">
-    <header class="portfolio-hero">
-      <div class="portfolio-hero__registry" aria-hidden="true">
-        <span>GKIWI / WORKS</span>
-        <span>EST. 2026</span>
+<BaseLayout title="作品" description="gkiwi 的独立产品与开源项目，包括 Dearune、Wax Seal Studio、GrowCraft 和更多作品。">
+  <div class="works">
+    <header class="works-hero">
+      <div>
+        <p class="works-eyebrow" lang="en">Selected Works</p>
+        <h1>荒野造物志</h1>
+        <p>我做的独立产品、开源库和小工具。</p>
       </div>
-      <p class="portfolio-hero__kicker">Frontier workshop archive</p>
-      <h1>荒野<br /><em>造物志</em></h1>
-      <p class="portfolio-hero__intro">
-        这里收着我做过的产品、基础设施和可复用工具。点开一份档案，看看它解决什么问题，或者直接去现场逛逛。
-      </p>
+      <img src="/images/work/frontier.webp" width="1440" height="480" alt="" />
     </header>
 
-    <nav class="portfolio-index" aria-label="作品分类">
-      {groups.map((group) => {
-        const count = projects.filter((project) => project.category === group.name).length;
-        return (
-          <a href={`#${group.id}`}>
-            <span>{group.number}</span>
-            <strong>{group.name}</strong>
-            <small>{count} 件作品</small>
-          </a>
-        );
-      })}
-    </nav>
+    <section id="products" aria-labelledby="featured-title">
+      <div class="works-heading">
+        <h2 id="featured-title">近期作品</h2>
+        <nav aria-label="更多作品">
+          {sections.map(({ title, id }) => (
+            <a href={`#${id}`}>
+              {title}
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M8 1v13m-5-5 5 5 5-5" />
+              </svg>
+            </a>
+          ))}
+        </nav>
+      </div>
 
-    {groups.map((group) => {
-      const entries = projects.filter((project) => project.category === group.name);
-      return (
-        <section class="portfolio-section" id={group.id} aria-labelledby={`${group.id}-title`}>
-          <header class="portfolio-section__heading">
-            <span>{group.number}</span>
-            <div>
-              <p>{group.english}</p>
-              <h2 id={`${group.id}-title`}>{group.name}</h2>
+      <div class="works-prints">
+        {featured.map(({ name, href, art, description }) => (
+          <a class="work-print" href={href} target="_blank" rel="noopener noreferrer">
+            <div class="work-art">
+              <img src={`/images/work/${art}.webp`} width="896" height="504" alt="" />
             </div>
-            <p>{group.note}</p>
-          </header>
+            <h3>{name}</h3>
+            <p>{description}</p>
+            <span class="work-domain" aria-hidden="true">
+              {new URL(href).hostname}
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M3 13 13 3M3.5 3H13v9.5" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
 
-          <div class={`portfolio-grid portfolio-grid--${group.id}`}>
-            {entries.map((project, index) => {
-              const featured = group.name === '产品' && index === 0;
-              return (
-                <details
-                  class={`portfolio-card portfolio-card--${project.tone} ${featured ? 'portfolio-card--featured' : ''}`}
-                  style={`--reveal-delay: ${index * 80}ms`}
-                >
-                  <summary>
-                    <div class="portfolio-card__meta">
-                      <span>{String(index + 1).padStart(2, '0')} / {String(entries.length).padStart(2, '0')}</span>
-                      <span>{project.status}</span>
-                    </div>
-
-                    <div class={`portfolio-card__cover ${project.cover?.fit === 'contain' ? 'portfolio-card__cover--contain' : ''}`}>
-                      {project.cover ? (
-                        <img src={project.cover.src} alt={project.cover.alt} loading={featured || index < 2 ? 'eager' : 'lazy'} />
-                      ) : (
-                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-                          <path d={project.icon} />
-                        </svg>
-                      )}
-                    </div>
-
-                    <div class="portfolio-card__copy">
-                      <p>{project.kicker}</p>
-                      <h3>{project.name}</h3>
-                      <span>{project.summary}</span>
-                    </div>
-
-                    <div class="portfolio-card__toggle" aria-hidden="true">
-                      <span class="portfolio-card__toggle-label portfolio-card__toggle-label--closed">展开档案</span>
-                      <span class="portfolio-card__toggle-label portfolio-card__toggle-label--open">收起档案</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                        <path d="M5 12h14M12 5v14" />
-                      </svg>
-                    </div>
-                  </summary>
-
-                  <div class="portfolio-card__details">
-                    <div class="portfolio-card__details-inner">
-                      <p>{project.detail}</p>
-                      <nav aria-label={`${project.name} 相关链接`}>
-                        {project.links.map((link, linkIndex) => (
-                          <a
-                            href={link.href}
-                            target={link.href.startsWith('http') ? '_blank' : undefined}
-                            rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                            class={linkIndex === 0 ? 'is-primary' : undefined}
-                          >
-                            <span aria-hidden="true">{linkIcon(link.kind)}</span>
-                            {link.label}
-                          </a>
-                        ))}
-                      </nav>
-                    </div>
-                  </div>
-                </details>
-              );
-            })}
-          </div>
-        </section>
-      );
-    })}
+    {sections.map(({ title, id, entries }) => (
+      <section id={id} aria-labelledby={`${id}-title`}>
+        <div class="works-heading">
+          <h2 id={`${id}-title`}>{title}</h2>
+        </div>
+        <ul class="works-index">
+          {entries.map((project) => (
+            <li id={project.id}>
+              <svg class="work-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d={project.icon} />
+              </svg>
+              <h3>
+                <a href={project.href} target="_blank" rel="noopener noreferrer">
+                  {project.name}
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                    <path d="M3 13 13 3M3.5 3H13v9.5" />
+                  </svg>
+                </a>
+              </h3>
+              <p>{project.description}</p>
+              {project.unavailable && <small>暂不可用</small>}
+              {project.story && <a class="work-story" href={project.story.href}>{project.story.label}</a>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 </BaseLayout>
-
-<script>
-  function revealPortfolioCards() {
-    const root = document.documentElement;
-    const cards = document.querySelectorAll<HTMLElement>('.portfolio-card');
-    if (!cards.length) return;
-
-    root.classList.add('portfolio-motion-ready');
-    if (!('IntersectionObserver' in window)) {
-      cards.forEach((card) => card.classList.add('is-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, currentObserver) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          currentObserver.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.12 }
-    );
-    cards.forEach((card) => observer.observe(card));
-  }
-
-  document.addEventListener('astro:page-load', revealPortfolioCards);
-</script>
