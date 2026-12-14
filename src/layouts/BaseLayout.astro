@@ -7,9 +7,10 @@ import PlayerEngine from '../components/PlayerEngine.astro';
 interface Props {
   title?: string;
   description?: string;
+  workI18n?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, workI18n = false } = Astro.props;
 const siteTitle = 'gkiwi';
 const fullTitle = title ? `${title} · ${siteTitle}` : siteTitle;
 const siteUrl = Astro.site ?? 'https://bugkiwi.github.io';
@@ -19,7 +20,7 @@ const pathname = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-work-page={workI18n ? '1' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,13 +44,36 @@ const pathname = Astro.url.pathname;
       rel="stylesheet"
     />
 
-    <!-- 防止暗色模式闪烁：在渲染前先设定主题 -->
+    <!-- 防止暗色模式和语言切换闪烁：在渲染前先设定主题与 /work/ 语言 -->
     <script is:inline>
       const stored = localStorage.getItem('theme');
       const dark =
         stored === 'dark' ||
         (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+
+      window.__resolveWorkLang = function () {
+        try {
+          const saved = localStorage.getItem('work-lang');
+          if (saved === 'zh' || saved === 'en') return saved;
+        } catch {}
+        const langs =
+          Array.isArray(navigator.languages) && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || ''];
+        for (const item of langs) {
+          const lower = String(item || '').toLowerCase();
+          if (lower.startsWith('zh')) return 'zh';
+          if (lower.startsWith('en')) return 'en';
+        }
+        return langs.some(Boolean) ? 'en' : 'zh';
+      };
+
+      if (document.documentElement.dataset.workPage === '1') {
+        const workLang = window.__resolveWorkLang();
+        document.documentElement.dataset.workLang = workLang;
+        document.documentElement.lang = workLang === 'en' ? 'en' : 'zh-CN';
+      }
     </script>
   </head>
   <body>
@@ -60,11 +84,28 @@ const pathname = Astro.url.pathname;
       </a>
 
       <nav class="site-nav">
-        <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>首页</a>
-        <a href="/work/" aria-current={pathname === '/work/' ? 'page' : undefined}>作品</a>
+        {workI18n ? (
+          <>
+            <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>
+              <span data-lang="zh">首页</span>
+              <span data-lang="en">Home</span>
+            </a>
+            <a href="/work/" aria-current={pathname === '/work/' ? 'page' : undefined}>
+              <span data-lang="zh">作品</span>
+              <span data-lang="en">Work</span>
+            </a>
+          </>
+        ) : (
+          <>
+            <a href="/" aria-current={pathname === '/' ? 'page' : undefined}>首页</a>
+            <a href="/work/" aria-current={pathname === '/work/' ? 'page' : undefined}>作品</a>
+          </>
+        )}
       </nav>
 
       <PlayerWidget />
+
+      <slot name="header-actions" />
 
       <button
         class="theme-toggle"
@@ -131,12 +172,103 @@ const pathname = Astro.url.pathname;
         });
       }
 
-      // 软导航会替换 html 属性，需在每次换页后从 localStorage 恢复主题。
-      document.addEventListener('astro:page-load', () => {
-        applyStoredTheme();
-        syncThemeToggleIcons();
-        bindThemeToggle();
-      });
+      function getSavedWorkLang() {
+        try {
+          const saved = localStorage.getItem('work-lang');
+          return saved === 'zh' || saved === 'en' ? saved : null;
+        } catch {
+          return null;
+        }
+      }
+
+      function applyWorkLangToDoc(doc, lang) {
+        doc.documentElement.dataset.workLang = lang;
+        doc.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      }
+
+      function syncWorkPageLang(lang) {
+        if (document.documentElement.dataset.workPage !== '1') return;
+        applyWorkLangToDoc(document, lang);
+        document.title = lang === 'en' ? 'Work · gkiwi' : '作品 · gkiwi';
+
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.setLang === lang ? 'true' : 'false');
+        });
+
+        const brand = document.querySelector('.brand');
+        if (brand) {
+          brand.setAttribute('aria-label', lang === 'en' ? 'gkiwi Home' : 'gkiwi 首页');
+        }
+
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          const themeLabel = lang === 'en' ? 'Toggle color theme' : '切换明暗主题';
+          themeBtn.setAttribute('aria-label', themeLabel);
+          themeBtn.setAttribute('title', themeLabel);
+        }
+
+        const langSwitch = document.querySelector('.work-lang-switch');
+        if (langSwitch) {
+          langSwitch.setAttribute('aria-label', lang === 'en' ? 'Switch language' : '切换语言');
+        }
+
+        const headingNav = document.querySelector('.works-heading nav');
+        if (headingNav) {
+          headingNav.setAttribute('aria-label', lang === 'en' ? 'More sections' : '更多作品');
+        }
+      }
+
+      function bindWorkLangSwitch() {
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', () => {
+            const next = btn.dataset.setLang === 'en' ? 'en' : 'zh';
+            try {
+              localStorage.setItem('work-lang', next);
+            } catch {}
+            syncWorkPageLang(next);
+          });
+        });
+      }
+
+      if (!window.__gkiwiBaseBound) {
+        window.__gkiwiBaseBound = true;
+
+        // 软导航替换 document 前先同步新文档的主题和 /work/ 语言，避免闪烁。
+        document.addEventListener('astro:before-swap', (e) => {
+          const stored = localStorage.getItem('theme');
+          const dark =
+            stored === 'dark' ||
+            (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          e.newDocument.documentElement.dataset.theme = dark ? 'dark' : 'light';
+
+          if (e.newDocument.documentElement.dataset.workPage === '1' && window.__resolveWorkLang) {
+            applyWorkLangToDoc(e.newDocument, window.__resolveWorkLang());
+          }
+        });
+
+        // 软导航会替换 html 属性，需在每次换页后从 localStorage 恢复主题与 /work/ 语言。
+        document.addEventListener('astro:page-load', () => {
+          applyStoredTheme();
+          syncThemeToggleIcons();
+          bindThemeToggle();
+          if (document.documentElement.dataset.workPage === '1' && window.__resolveWorkLang) {
+            syncWorkPageLang(window.__resolveWorkLang());
+            bindWorkLangSwitch();
+          }
+        });
+
+        window.addEventListener('languagechange', () => {
+          if (
+            document.documentElement.dataset.workPage === '1' &&
+            !getSavedWorkLang() &&
+            window.__resolveWorkLang
+          ) {
+            syncWorkPageLang(window.__resolveWorkLang());
+          }
+        });
+      }
     </script>
   </body>
 </html>

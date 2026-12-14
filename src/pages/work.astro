@@ -2,110 +2,169 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/work.css';
 
-const featured = [
+type LocalizedText = { zh: string; en: string };
+
+const featured: {
+  name: string;
+  href: string;
+  art: string;
+  description: LocalizedText;
+}[] = [
   {
     name: 'Dearune',
     href: 'https://dearune.com/',
     art: 'dearune',
-    description: '把你们的故事写成一首歌，唱给在意的人听。送出前，可以先看歌词、试听片段。',
+    description: {
+      zh: '把你们的故事写成一首歌，唱给在意的人听。送出前，可以先看歌词、试听片段。',
+      en: 'Turn your shared story into a custom song for someone you care about—review the lyrics and preview clips before gifting.',
+    },
   },
   {
     name: 'Wax Seal Studio',
     href: 'https://waxseal.dev/',
     art: 'wax-seal',
-    description: '在浏览器里设计一枚 3D 火漆印章。调配蜡色、刻上花纹，导出透明 PNG 或 GLB 模型。',
+    description: {
+      zh: '在浏览器里设计一枚 3D 火漆印章。调配蜡色、刻上花纹，导出透明 PNG 或 GLB 模型。',
+      en: 'Design a 3D wax seal right in the browser. Mix wax colors, engrave motifs, and export transparent PNGs or GLB models.',
+    },
   },
   {
     name: 'GrowCraft',
     href: 'https://growcraft.gkiwi.dev/',
     art: 'growcraft',
-    description: '用真实搜索数据找出值得优化的页面，逐条审阅 SEO 建议，再比较改动前后的表现。',
+    description: {
+      zh: '用真实搜索数据找出值得优化的页面，逐条审阅 SEO 建议，再比较改动前后的表现。',
+      en: 'Spot pages worth improving with real search data, review SEO suggestions item by item, and compare before-and-after results.',
+    },
   },
 ];
 
 type Project = {
-  name: string;
+  name: LocalizedText;
   href: string;
-  description: string;
+  description: LocalizedText;
   icon: string;
   id?: string;
-  story?: { label: string; href: string };
-  unavailable?: boolean;
+  story?: { label: LocalizedText; href: string };
 };
 
 const products: Project[] = [
   {
-    name: 'PageSmith',
+    name: { zh: 'PageSmith', en: 'PageSmith' },
     href: 'https://page-smith.com',
-    description: '翻译 PDF、EPUB、扫描件和漫画，尽量保留原书的版式。',
+    description: {
+      zh: '翻译 PDF、EPUB、扫描件和漫画，尽量保留原书的版式。',
+      en: 'Translate PDFs, EPUBs, scanned pages, and comics while preserving the original layout.',
+    },
     icon: 'M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14M5 9h4m-4 4h3m7-4h4m-4 4h3',
-    story: { label: '幕后手记', href: '/posts/page-smith/' },
+    story: {
+      label: { zh: '幕后手记', en: 'Build notes' },
+      href: '/posts/page-smith/',
+    },
   },
   {
-    name: '鸭宝',
+    name: { zh: '鸭宝', en: 'Yabao' },
     href: 'https://yabao.me',
-    description: '用数字、日期、价格等日常场景练英语听说，按错题安排复习。',
+    description: {
+      zh: '用数字、日期、价格等日常场景练英语听说，按错题安排复习。',
+      en: 'Practice English listening and speaking with everyday drills—numbers, dates, and prices—guided by mistake-based review.',
+    },
     icon: 'M3 14v-2a9 9 0 0 1 18 0v2m-18-1h4v8H6a3 3 0 0 1-3-3zm18 0h-4v8h1a3 3 0 0 0 3-3z',
-    unavailable: true,
   },
   {
-    name: 'FundMaster',
+    name: { zh: 'FundMaster', en: 'FundMaster' },
     href: 'https://fund.gkiwi.dev',
-    description: '查看基金市场和每日推荐，按业绩指标筛选基金、研究基金经理。',
+    description: {
+      zh: '查看基金市场和每日推荐，按业绩指标筛选基金、研究基金经理。',
+      en: 'Track fund markets and daily picks, screen funds by performance metrics, and research fund managers.',
+    },
     icon: 'M3 3v18h18M7 17v-3m5 3v-6m5 6V9M6 10l5-4 3 1 6-5',
-    story: { label: '选基思路', href: '/posts/how-i-choose-funds/' },
+    story: {
+      label: { zh: '选基思路', en: 'Fund strategy' },
+      href: '/posts/how-i-choose-funds/',
+    },
   },
   {
-    name: '随声问',
-    href: 'https://otter-askalong.vercel.app/',
-    description: '听播客、看课程时随时开口提问，根据刚才播放的内容获得语音回答。',
+    name: { zh: '随声问', en: 'AskAlong' },
+    href: 'https://askalong.gkiwi.dev/',
+    description: {
+      zh: '听播客、看课程时随时开口提问，根据刚才播放的内容获得语音回答。',
+      en: 'Ask questions aloud while listening to podcasts or watching lessons, and get natural voice answers grounded in what just played.',
+    },
     icon: 'M21 11a9 8 0 0 1-9 8 10 10 0 0 1-4-.8L3 21l1.5-5.5A9 8 0 1 1 21 11ZM8 10v2m4-5v8m4-5v2',
-    unavailable: true,
   },
 ];
 
 const openSource: Project[] = [
   {
     id: 'libraries',
-    name: 'OtterVoice',
+    name: { zh: 'OtterVoice', en: 'OtterVoice' },
     href: 'https://github.com/bugkiwi/OtterVoice',
-    description: '面向 Web 和 React Native 的全双工语音 SDK，支持实时转写和打断。',
+    description: {
+      zh: '面向 Web 和 React Native 的全双工语音 SDK，支持实时转写和打断。',
+      en: 'Full-duplex voice SDK for Web and React Native with real-time transcription and barge-in interruption.',
+    },
     icon: 'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
-    story: { label: '架构复盘', href: '/posts/ottervoice-full-duplex-engineering-retrospective/' },
+    story: {
+      label: { zh: '架构复盘', en: 'Architecture' },
+      href: '/posts/ottervoice-full-duplex-engineering-retrospective/',
+    },
   },
   {
     id: 'skills',
-    name: 'web-launch-gate',
+    name: { zh: 'web-launch-gate', en: 'web-launch-gate' },
     href: 'https://github.com/bugkiwi/web-launch-gate',
-    description: '把网站上线前的质量检查整理成一个可重复使用的 Codex Skill。',
+    description: {
+      zh: '把网站上线前的质量检查整理成一个可重复使用的 Codex Skill。',
+      en: 'A reusable Codex Skill that turns pre-launch web quality checks into a repeatable gate.',
+    },
     icon: 'M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5zM8 12l3 3 5-6',
   },
 ];
 
-const sections = [
-  { title: '更多产品', id: 'more-products', entries: products },
-  { title: '开源项目', id: 'open-source', entries: openSource },
+const sections: { title: LocalizedText; id: string; entries: Project[] }[] = [
+  { title: { zh: '更多产品', en: 'More Products' }, id: 'more-products', entries: products },
+  { title: { zh: '开源项目', en: 'Open Source' }, id: 'open-source', entries: openSource },
 ];
 ---
 
-<BaseLayout title="作品" description="gkiwi 的独立产品与开源项目，包括 Dearune、Wax Seal Studio、GrowCraft 和更多作品。">
+<BaseLayout
+  title="作品"
+  description="gkiwi 的独立产品与开源项目，包括 Dearune、Wax Seal Studio、GrowCraft 和更多作品。"
+  workI18n
+>
+  <div slot="header-actions" class="work-lang-switch" role="group" aria-label="切换语言">
+    <button type="button" data-set-lang="zh" aria-pressed="true">中</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+
   <div class="works">
     <header class="works-hero">
       <div>
         <p class="works-eyebrow" lang="en">Selected Works</p>
-        <h1>荒野造物志</h1>
-        <p>我做的独立产品、开源库和小工具。</p>
+        <h1>
+          <span data-lang="zh">荒野造物志</span>
+          <span data-lang="en">Frontier Works</span>
+        </h1>
+        <p class="works-subtitle">
+          <span data-lang="zh">我做的独立产品、开源库和小工具。</span>
+          <span data-lang="en">Independent products, open-source libraries, and small tools I build.</span>
+        </p>
       </div>
       <img src="/images/work/frontier.webp" width="1440" height="480" alt="" />
     </header>
 
     <section id="products" aria-labelledby="featured-title">
       <div class="works-heading">
-        <h2 id="featured-title">近期作品</h2>
+        <h2 id="featured-title">
+          <span data-lang="zh">近期作品</span>
+          <span data-lang="en">Recent Works</span>
+        </h2>
         <nav aria-label="更多作品">
           {sections.map(({ title, id }) => (
             <a href={`#${id}`}>
-              {title}
+              <span data-lang="zh">{title.zh}</span>
+              <span data-lang="en">{title.en}</span>
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M8 1v13m-5-5 5 5 5-5" />
               </svg>
@@ -121,7 +180,10 @@ const sections = [
               <img src={`/images/work/${art}.webp`} width="896" height="504" alt="" />
             </div>
             <h3>{name}</h3>
-            <p>{description}</p>
+            <p>
+              <span data-lang="zh">{description.zh}</span>
+              <span data-lang="en">{description.en}</span>
+            </p>
             <span class="work-domain" aria-hidden="true">
               {new URL(href).hostname}
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
@@ -136,7 +198,10 @@ const sections = [
     {sections.map(({ title, id, entries }) => (
       <section id={id} aria-labelledby={`${id}-title`}>
         <div class="works-heading">
-          <h2 id={`${id}-title`}>{title}</h2>
+          <h2 id={`${id}-title`}>
+            <span data-lang="zh">{title.zh}</span>
+            <span data-lang="en">{title.en}</span>
+          </h2>
         </div>
         <ul class="works-index">
           {entries.map((project) => (
@@ -144,17 +209,34 @@ const sections = [
               <svg class="work-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d={project.icon} />
               </svg>
-              <h3>
-                <a href={project.href} target="_blank" rel="noopener noreferrer">
-                  {project.name}
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-                    <path d="M3 13 13 3M3.5 3H13v9.5" />
-                  </svg>
+              <div class="work-ident">
+                <h3>
+                  <a href={project.href} target="_blank" rel="noopener noreferrer">
+                    {project.name.zh === project.name.en ? (
+                      project.name.zh
+                    ) : (
+                      <>
+                        <span data-lang="zh">{project.name.zh}</span>
+                        <span data-lang="en">{project.name.en}</span>
+                      </>
+                    )}
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                      <path d="M3 13 13 3M3.5 3H13v9.5" />
+                    </svg>
+                  </a>
+                </h3>
+                <span class="work-host" aria-hidden="true">{new URL(project.href).hostname}</span>
+              </div>
+              <p>
+                <span data-lang="zh">{project.description.zh}</span>
+                <span data-lang="en">{project.description.en}</span>
+              </p>
+              {project.story && (
+                <a class="work-story" href={project.story.href}>
+                  <span data-lang="zh">{project.story.label.zh}</span>
+                  <span data-lang="en">{project.story.label.en}</span>
                 </a>
-              </h3>
-              <p>{project.description}</p>
-              {project.unavailable && <small>暂不可用</small>}
-              {project.story && <a class="work-story" href={project.story.href}>{project.story.label}</a>}
+              )}
             </li>
           ))}
         </ul>
